@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalogo
+  annotations:
+    kubernetes.io/change-cause: "catalogo 0.3: migración V3"
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: catalogo
+  template:
+    metadata:
+      labels:
+        app: catalogo
+    spec:
+      containers:
+        - name: catalogo
+          image: catalogo:0.3
+          ports:
+            - containerPort: 8080

@@ -1,0 +1,3 @@
+# Añadido en el repositorio: en este punto del capítulo
+# aún no hay .dockerignore; sin este fichero mandaría el del
+# proyecto terminado, que deja fuera target/.

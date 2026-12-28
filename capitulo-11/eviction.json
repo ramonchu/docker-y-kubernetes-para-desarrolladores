@@ -1,0 +1,3 @@
+{"apiVersion": "policy/v1", "kind": "Eviction",
+ "metadata": {"name": "catalogo-58b6574c6c-7wfg9",
+              "namespace": "default"}}

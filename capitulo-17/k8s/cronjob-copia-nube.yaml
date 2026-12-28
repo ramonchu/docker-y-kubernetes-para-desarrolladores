@@ -1,0 +1,63 @@
+# Añadido en el repositorio: el resto del CronJob es el de ejemplos/catalogo/k8s/cronjob-copia.yaml;
+# del texto son los contenedores y el volumen. No ejecutado: los dos
+# arrancan a la vez, y que el segundo espere al primero es el ejercicio 3.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: copia-postgres
+spec:
+  schedule: "0 3 * * *"
+  timeZone: Europe/Madrid
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        spec:
+          restartPolicy: Never
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 999
+            runAsGroup: 999
+            fsGroup: 999
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+            - name: pg-dump
+              image: postgres:18
+              securityContext:
+                allowPrivilegeEscalation: false
+                capabilities:
+                  drop: ["ALL"]
+              command: ["sh", "-c",
+                "pg_dump -h postgres -U catalogo catalogo \
+                 > /tmp/copia.sql && gzip /tmp/copia.sql"]
+              env:
+                - name: PGPASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: catalogo-db
+                      key: password
+              volumeMounts:
+                - name: tmp
+                  mountPath: /tmp
+            - name: subir
+              image: google/cloud-sdk:slim
+              securityContext:
+                allowPrivilegeEscalation: false
+                capabilities:
+                  drop: ["ALL"]
+              env:
+                - name: HOME
+                  value: /tmp
+              command: ["sh", "-c",
+                "gcloud storage cp /tmp/copia.sql.gz \
+                 gs://copias-catalogo/$(date +%Y%m%d-%H%M%S).sql.gz"]
+              volumeMounts:
+                - name: tmp
+                  mountPath: /tmp
+          volumes:
+            - name: tmp
+              emptyDir: {}

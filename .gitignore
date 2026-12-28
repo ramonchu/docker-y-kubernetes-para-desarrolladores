@@ -1,0 +1,8 @@
+# Tu copia de trabajo
+/mio/
+
+**/target/
+.DS_Store
+.idea/
+*.iml
+.vscode/

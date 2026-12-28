@@ -1,0 +1,17 @@
+# Añadido en el repositorio: el resto del Service es el de ejemplos/catalogo/k8s/service.yaml;
+# del texto son las anotaciones y el tipo. No aplicado.
+apiVersion: v1
+kind: Service
+metadata:
+  name: catalogo
+  annotations:
+    service.beta.kubernetes.io/aws-load-balancer-type: "external"
+    service.beta.kubernetes.io/aws-load-balancer-nlb-target-type: "ip"
+    service.beta.kubernetes.io/aws-load-balancer-scheme: "internet-facing"
+spec:
+  type: LoadBalancer
+  selector:
+    app: catalogo
+  ports:
+    - port: 80
+      targetPort: 8080

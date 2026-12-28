@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: desplegador-token
+  namespace: catalogo-pro
+  annotations:
+    kubernetes.io/service-account.name: desplegador
+type: kubernetes.io/service-account-token

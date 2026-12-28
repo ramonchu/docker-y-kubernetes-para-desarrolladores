@@ -1,0 +1,28 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: carga-productos
+spec:
+  backoffLimit: 3
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: psql
+          image: postgres:18
+          command: ["psql", "-h", "postgres", "-U", "catalogo",
+            "-v", "ON_ERROR_STOP=1", "-f", "/carga/carga.sql"]
+          env:
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: catalogo-db
+                  key: password
+          volumeMounts:
+            - name: carga
+              mountPath: /carga
+              readOnly: true
+      volumes:
+        - name: carga
+          configMap:
+            name: carga-productos

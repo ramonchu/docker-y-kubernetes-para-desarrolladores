@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalogo
+  annotations:
+    kubernetes.io/change-cause: "conexión a PostgreSQL"
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: catalogo
+  template:
+    metadata:
+      labels:
+        app: catalogo
+    spec:
+      containers:
+        - name: catalogo
+          image: catalogo:0.3
+          ports:
+            - containerPort: 8080
+          volumeMounts:
+            - name: config
+              mountPath: /app/config
+              readOnly: true
+            - name: secreto
+              mountPath: /run/secrets/catalogo
+              readOnly: true
+      volumes:
+        - name: config
+          configMap:
+            name: catalogo-config
+        - name: secreto
+          secret:
+            secretName: catalogo-db
+            items:
+              - key: password
+                path: spring.datasource.password

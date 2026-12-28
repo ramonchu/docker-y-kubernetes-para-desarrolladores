@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: catalogo
+      POSTGRES_PASSWORD: secreto
+    volumes:
+      - datos:/var/lib/postgresql
+
+  catalogo:
+    build: .
+    image: catalogo:0.2
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/catalogo
+      SPRING_DATASOURCE_USERNAME: catalogo
+      SPRING_DATASOURCE_PASSWORD: secreto
+    depends_on:
+      - db
+
+volumes:
+  datos:

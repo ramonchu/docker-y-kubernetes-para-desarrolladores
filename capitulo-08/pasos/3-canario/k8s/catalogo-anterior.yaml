@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalogo-anterior
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: catalogo-anterior
+  template:
+    metadata:
+      labels:
+        app: catalogo-anterior
+    spec:
+      containers:
+        - name: catalogo
+          image: catalogo:0.2
+          ports:
+            - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: catalogo-anterior
+spec:
+  selector:
+    app: catalogo-anterior
+  ports:
+    - port: 80
+      targetPort: 8080

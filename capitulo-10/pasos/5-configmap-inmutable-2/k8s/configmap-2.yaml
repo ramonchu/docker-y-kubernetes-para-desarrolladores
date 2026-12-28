@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: catalogo-config-2
+immutable: true
+data:
+  application.properties: |
+    spring.datasource.url=jdbc:postgresql://postgres:5432/catalogo
+    spring.datasource.username=catalogo
+    spring.config.import=optional:configtree:/run/secrets/catalogo/
+    logging.level.org.springframework.jdbc.core.JdbcTemplate=DEBUG
